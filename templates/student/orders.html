@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - College Canteen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .order-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            border-bottom: 2px solid #f8f9fa;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .order-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        .status-confirmed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/student/dashboard">
+                <i class="fas fa-utensils me-2"></i>
+                <strong>College Canteen</strong>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/student/menu">
+                    <i class="fas fa-utensils me-1"></i>Browse Menu
+                </a>
+                <a class="nav-link" href="/student/cart">
+                    <i class="fas fa-shopping-cart me-1"></i>My Cart
+                </a>
+                <a class="nav-link active" href="/student/orders">
+                    <i class="fas fa-history me-1"></i>My Orders
+                </a>
+                <a class="nav-link" href="/logout">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="mb-4">My Orders</h1>
+        
+        <div id="ordersList">
+            <!-- Orders will be loaded here by JavaScript -->
+        </div>
+
+        <div id="emptyOrders" class="empty-orders" style="display: none;">
+            <i class="fas fa-history fa-4x text-muted mb-3"></i>
+            <h3>No orders yet</h3>
+            <p class="text-muted">Start by placing your first order from our menu</p>
+            <a href="/student/menu" class="btn btn-primary btn-lg">
+                <i class="fas fa-utensils me-2"></i>Browse Menu
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Load orders
+        async function loadOrders() {
+            try {
+                const response = await fetch('/api/orders/get');
+                const data = await response.json();
+                
+                const ordersList = document.getElementById('ordersList');
+                const emptyOrders = document.getElementById('emptyOrders');
+                
+                if (data.success && Object.keys(data.orders).length > 0) {
+                    ordersList.innerHTML = '';
+                    emptyOrders.style.display = 'none';
+                    
+                    // Sort orders by date (newest first)
+                    const sortedOrders = Object.entries(data.orders).sort((a, b) => 
+                        new Date(b[1].order_date) - new Date(a[1].order_date)
+                    );
+                    
+                    sortedOrders.forEach(([orderId, order]) => {
+                        const orderHTML = `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6">
+                                            <h5 class="mb-1">Order #${order.order_id}</h5>
+                                            <p class="text-muted mb-0">Placed on ${order.order_date}</p>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <span class="status-${order.order_status.toLowerCase()}">
+                                                ${order.order_status}
+                                            </span>
+                                            <div class="mt-1">
+                                                <strong class="h5 text-success">₹${order.total_amount}</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="order-items">
+                                    ${order.items.map(item => `
+                                        <div class="order-item row">
+                                            <div class="col-md-6">
+                                                <strong>${item.name}</strong>
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                Qty: ${item.quantity}
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                ₹${item.price} each
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <strong>₹${item.total}</strong>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                
+                                <div class="order-footer mt-3 pt-3 border-top">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <small class="text-muted">
+                                                Payment: ${order.payment_method} • ${order.payment_status}
+                                            </small>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <button class="btn btn-outline-primary btn-sm">
+                                                <i class="fas fa-redo me-1"></i>Reorder
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        ordersList.innerHTML += orderHTML;
+                    });
+                } else {
+                    ordersList.innerHTML = '';
+                    emptyOrders.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        // Load orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+        });
+    </script>
+</body>
+</html>

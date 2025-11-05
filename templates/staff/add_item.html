@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Menu Item - College Canteen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .image-preview {
+            max-width: 200px;
+            max-height: 150px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            display: none;
+        }
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            padding: 20px;
+            border-radius: 0 0 10px 10px;
+        }
+        .nav-tabs .nav-link.active {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/staff/dashboard">🍽️ Staff Dashboard</a>
+            <div>
+                <a class="btn btn-outline-light btn-sm" href="/staff/manage-items">← Manage Items</a>
+                <a class="btn btn-light btn-sm ms-2" href="/logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">➕ Add New Menu Item</h4>
+                    </div>
+                    <div class="card-body">
+                        {% if error %}
+                        <div class="alert alert-danger">{{ error }}</div>
+                        {% endif %}
+
+                        <form method="POST" enctype="multipart/form-data">
+                            <!-- Basic Information -->
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Item Name *</label>
+                                        <input type="text" class="form-control" name="name" required 
+                                               placeholder="e.g., Masala Dosa, Veg Biryani">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Price (₹) *</label>
+                                        <input type="number" class="form-control" name="price" 
+                                               step="0.01" min="0" required placeholder="e.g., 60.00">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Category *</label>
+                                        <select class="form-control" name="category" required>
+                                            <option value="breakfast">Breakfast</option>
+                                            <option value="lunch">Lunch</option>
+                                            <option value="snacks" selected>Snacks</option>
+                                            <option value="dinner">Dinner</option>
+                                            <option value="drinks">Drinks</option>
+                                            <option value="desserts">Desserts</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea class="form-control" name="description" rows="3" 
+                                          placeholder="Describe the taste, ingredients..."></textarea>
+                            </div>
+
+                            <!-- 🖼️ IMAGE SECTION -->
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">🖼️ Item Image *</label>
+                                
+                                <!-- Tabs for Image Options -->
+                                <ul class="nav nav-tabs" id="imageTab" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="upload-tab" data-bs-toggle="tab" 
+                                                data-bs-target="#upload" type="button" role="tab">
+                                            📁 Upload Image
+                                        </button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="link-tab" data-bs-toggle="tab" 
+                                                data-bs-target="#link" type="button" role="tab">
+                                            🔗 Use Image Link
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="imageTabContent">
+                                    <!-- UPLOAD TAB -->
+                                    <div class="tab-pane fade show active" id="upload" role="tabpanel">
+                                        <div class="mt-3">
+                                            <input type="file" class="form-control" name="image" 
+                                                   accept="image/*" id="fileInput">
+                                            <small class="text-muted">Select image from your computer</small>
+                                            
+                                            <!-- Image Preview -->
+                                            <div class="mt-2">
+                                                <img id="imagePreview" class="image-preview" 
+                                                     src="#" alt="Image preview">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- LINK TAB -->
+                                    <div class="tab-pane fade" id="link" role="tabpanel">
+                                        <div class="mt-3">
+                                            <input type="text" class="form-control" name="image_url" 
+                                                   id="urlInput" placeholder="https://example.com/food-image.jpg">
+                                            <small class="text-muted">Paste direct image URL</small>
+                                            
+                                            <!-- Quick Image Links -->
+                                            <div class="mt-3">
+                                                <label class="form-label">Quick Image Links:</label>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" 
+                                                            onclick="setImageUrl('https://images.unsplash.com/photo-1563379091339-03246963d96f?w=400&h=300&fit=crop')">
+                                                        🍛 Biryani
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" 
+                                                            onclick="setImageUrl('https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&h=300&fit=crop')">
+                                                        🥞 Dosa
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" 
+                                                            onclick="setImageUrl('https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=300&fit=crop')">
+                                                        🥟 Samosa
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-primary btn-sm" 
+                                                            onclick="setImageUrl('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=400&h=300&fit=crop')">
+                                                        🍚 Idli
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- URL Preview -->
+                                            <div class="mt-2">
+                                                <img id="urlPreview" class="image-preview" 
+                                                     src="#" alt="URL preview">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Buttons -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="/staff/manage-items" class="btn btn-secondary me-md-2">Cancel</a>
+                                <button type="submit" class="btn btn-success">
+                                    ✅ Add to Menu
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // File upload preview
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('imagePreview').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // URL preview
+        document.getElementById('urlInput').addEventListener('input', function(e) {
+            const url = e.target.value;
+            if (url) {
+                document.getElementById('urlPreview').src = url;
+                document.getElementById('urlPreview').style.display = 'block';
+            }
+        });
+
+        // Set image URL from quick links
+        function setImageUrl(url) {
+            document.getElementById('urlInput').value = url;
+            document.getElementById('urlPreview').src = url;
+            document.getElementById('urlPreview').style.display = 'block';
+            
+            // Switch to link tab
+            new bootstrap.Tab(document.getElementById('link-tab')).show();
+        }
+
+        // Form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const fileInput = document.getElementById('fileInput');
+            const urlInput = document.getElementById('urlInput');
+            const activeTab = document.querySelector('.nav-link.active').id;
+            
+            // If upload tab active but no file selected
+            if (activeTab === 'upload-tab' && fileInput.files.length === 0) {
+                e.preventDefault();
+                alert('Please select an image file or switch to Image Link tab!');
+                return false;
+            }
+            
+            // If link tab active but no URL provided
+            if (activeTab === 'link-tab' && !urlInput.value.trim()) {
+                e.preventDefault();
+                alert('Please enter an image URL or switch to Upload tab!');
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>

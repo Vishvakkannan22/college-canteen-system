@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Orders - Staff</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .order-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s;
+        }
+        .order-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .order-header {
+            border-bottom: 2px solid #f8f9fa;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .order-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+        .status-confirmed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .student-info {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/staff/dashboard">
+                <i class="fas fa-utensils me-2"></i>
+                <strong>College Canteen - Staff</strong>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/staff/dashboard">
+                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                </a>
+                <a class="nav-link" href="/staff/add-item">
+                    <i class="fas fa-plus-circle me-1"></i>Add Item
+                </a>
+                <a class="nav-link" href="/staff/manage-items">
+                    <i class="fas fa-edit me-1"></i>Manage Items
+                </a>
+                <a class="nav-link active" href="/staff/orders">
+                    <i class="fas fa-list-alt me-1"></i>View Orders
+                </a>
+                <a class="nav-link" href="/logout">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>All Student Orders</h1>
+            <div>
+                <button class="btn btn-outline-primary me-2" onclick="loadOrders()">
+                    <i class="fas fa-sync-alt me-2"></i>Refresh Orders
+                </button>
+                <span class="badge bg-primary fs-6" id="ordersCount">0 orders</span>
+            </div>
+        </div>
+        
+        <!-- Info Alert -->
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <div>
+                <i class="fas fa-info-circle me-2"></i>
+                Orders update in real-time. Click refresh to see new orders.
+            </div>
+            <small class="text-muted">Last updated: <span id="lastUpdated">Just now</span></small>
+        </div>
+        
+        <div id="ordersList">
+            <!-- Orders will be loaded here -->
+        </div>
+
+        <div id="emptyOrders" class="empty-orders" style="display: none;">
+            <i class="fas fa-clipboard-list fa-4x text-muted mb-3"></i>
+            <h3>No orders yet</h3>
+            <p class="text-muted">Student orders will appear here when they place orders</p>
+            <a href="/staff/dashboard" class="btn btn-primary">
+                <i class="fas fa-tachometer-alt me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Update last updated time
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('lastUpdated').textContent = now.toLocaleTimeString();
+        }
+
+        // Load all orders
+        async function loadOrders() {
+            try {
+                console.log("🔄 Loading orders...");
+                
+                const response = await fetch('/api/staff/orders');
+                const data = await response.json();
+                
+                const ordersList = document.getElementById('ordersList');
+                const emptyOrders = document.getElementById('emptyOrders');
+                const ordersCount = document.getElementById('ordersCount');
+                
+                console.log("📊 Orders data received:", data);
+                
+                if (data.success && data.orders && Object.keys(data.orders).length > 0) {
+                    ordersList.innerHTML = '';
+                    emptyOrders.style.display = 'none';
+                    
+                    // Sort orders by date (newest first)
+                    const sortedOrders = Object.entries(data.orders).sort((a, b) => 
+                        new Date(b[1].order_date) - new Date(a[1].order_date)
+                    );
+                    
+                    ordersCount.textContent = `${sortedOrders.length} orders`;
+                    
+                    sortedOrders.forEach(([orderId, order]) => {
+                        const orderHTML = `
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-6">
+                                            <h5 class="mb-1">Order #${order.order_id}</h5>
+                                            <p class="text-muted mb-0">Placed on ${order.order_date}</p>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <span class="status-${order.order_status.toLowerCase()}">
+                                                ${order.order_status}
+                                            </span>
+                                            <div class="mt-1">
+                                                <strong class="h5 text-success">₹${order.total_amount}</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Student Information -->
+                                <div class="student-info">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <strong>Student:</strong> ${order.student_name}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <strong>Email:</strong> ${order.student_email}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Order Items -->
+                                <div class="order-items">
+                                    <h6>Order Items:</h6>
+                                    ${order.items.map(item => `
+                                        <div class="order-item row">
+                                            <div class="col-md-6">
+                                                <strong>${item.name}</strong>
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                Qty: ${item.quantity}
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                ₹${item.price} each
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <strong>₹${item.total}</strong>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                
+                                <div class="order-footer mt-3 pt-3 border-top">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <small class="text-muted">
+                                                Payment: ${order.payment_method} • ${order.payment_status}
+                                            </small>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <small class="text-muted">
+                                                Order ID: ${order.order_id}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        ordersList.innerHTML += orderHTML;
+                    });
+                } else {
+                    ordersList.innerHTML = '';
+                    emptyOrders.style.display = 'block';
+                    ordersCount.textContent = '0 orders';
+                }
+                
+                // Update last updated time
+                updateLastUpdated();
+                
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                ordersList.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Error loading orders. Please try again.
+                    </div>
+                `;
+            }
+        }
+
+        // Load orders on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrders();
+            
+            // Auto-refresh every 10 seconds
+            setInterval(loadOrders, 10000);
+        });
+    </script>
+</body>
+</html>

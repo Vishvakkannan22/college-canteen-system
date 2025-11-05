@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Canteen - Order Food Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .category-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .login-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+        .login-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        .login-card:hover {
+            transform: translateY(-5px);
+            border-color: #3498db;
+        }
+        .login-card.student {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+        }
+        .login-card.staff {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+        }
+        .login-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        .btn-login {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #2c3e50;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .student .btn-login {
+            background: white;
+            color: #0984e3;
+        }
+        .staff .btn-login {
+            background: white;
+            color: #6c5ce7;
+        }
+        .btn-login:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-signup {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        .btn-signup:hover {
+            background: white;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-utensils me-2"></i>
+                <strong>College Canteen</strong>
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="#login-section">
+                    <i class="fas fa-user-graduate me-1"></i>Student
+                </a>
+                <a class="nav-link" href="#login-section">
+                    <i class="fas fa-user-tie me-1"></i>Staff
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Delicious Food Delivered to Your College</h1>
+            <p class="lead">Order from our extensive menu and enjoy fresh, tasty meals on campus</p>
+            <div class="mt-4">
+                <a href="#login-section" class="btn btn-light btn-lg me-3">
+                    <i class="fas fa-shopping-cart me-2"></i>Order Now
+                </a>
+                <a href="#features" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-utensils me-2"></i>View Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Signup Section -->
+    <section id="login-section" class="login-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Get Started with College Canteen</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="login-card student">
+                        <div class="login-icon">🎓</div>
+                        <h3>Student Portal</h3>
+                        <p class="mb-4">Browse menu, place orders, track your meals, and manage your cart</p>
+                        <div class="mb-3">
+                            <a href="/login/student" class="btn-login">
+                                <i class="fas fa-sign-in-alt me-2"></i>Student Login
+                            </a>
+                        </div>
+                        <div class="mb-3">
+                            <a href="/signup/student" class="btn-signup">
+                                <i class="fas fa-user-plus me-2"></i>Create Student Account
+                            </a>
+                        </div>
+                        <div class="test-account mt-3">
+                            <small>
+                                <strong>Test Account:</strong><br>
+                                Email: student@gmail.com<br>
+                                Password: student123
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="login-card staff">
+                        <div class="login-icon">👨‍💼</div>
+                        <h3>Staff Portal</h3>
+                        <p class="mb-4">Manage menu, process orders, generate reports, and oversee operations</p>
+                        <div class="mb-3">
+                            <a href="/login/staff" class="btn-login">
+                                <i class="fas fa-sign-in-alt me-2"></i>Staff Login
+                            </a>
+                        </div>
+                        <div class="mb-3">
+                            <a href="/signup/staff" class="btn-signup">
+                                <i class="fas fa-user-plus me-2"></i>Create Staff Account
+                            </a>
+                        </div>
+                        <div class="test-account mt-3">
+                            <small>
+                                <strong>Test Account:</strong><br>
+                                Email: staff@gmail.com<br>
+                                Password: staff123
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Our Canteen?</h2>
+            <div class="row text-center">
+                <div class="col-md-4">
+                    <div class="feature-card card p-4">
+                        <i class="fas fa-bolt fa-3x text-primary mb-3"></i>
+                        <h5>Quick Delivery</h5>
+                        <p>Get your food delivered to your classroom or hostel within 30 minutes</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card p-4">
+                        <i class="fas fa-rupee-sign fa-3x text-success mb-3"></i>
+                        <h5>Cash on Delivery</h5>
+                        <p>Pay when you receive your order. No online payment required</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card card p-4">
+                        <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                        <h5>Fresh & Tasty</h5>
+                        <p>All meals prepared fresh daily with high-quality ingredients</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Items -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Popular This Week</h2>
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card feature-card">
+                        <span class="badge bg-danger category-badge">Bestseller</span>
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&h=200&fit=crop" class="card-img-top" alt="Masala Dosa">
+                        <div class="card-body">
+                            <h5 class="card-title">Masala Dosa</h5>
+                            <p class="card-text">Crispy dosa with potato masala filling</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">₹60</span>
+                                <a href="#login-section" class="btn btn-primary">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card feature-card">
+                        <img src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=400&h=300&fit=crop&auto=format" class="card-img-top" alt="Veg Biryani">
+                        <div class="card-body">
+                            <h5 class="card-title">Veg Biryani</h5>
+                            <p class="card-text">Fragrant basmati rice with vegetables</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">₹120</span>
+                                <a href="#login-section" class="btn btn-primary">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card feature-card">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=300&h=200&fit=crop" class="card-img-top" alt="Samosa">
+                        <div class="card-body">
+                            <h5 class="card-title">Samosa</h5>
+                            <p class="card-text">Crispy pastry with spiced potatoes</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">₹25</span>
+                                <a href="#login-section" class="btn btn-primary">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card feature-card">
+                        <span class="badge bg-warning category-badge">New</span>
+                        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300&h=200&fit=crop" class="card-img-top" alt="Paneer Butter Masala">
+                        <div class="card-body">
+                            <h5 class="card-title">Paneer Butter Masala</h5>
+                            <p class="card-text">Cottage cheese in rich tomato gravy</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price-tag">₹150</span>
+                                <a href="#login-section" class="btn btn-primary">Order Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">How It Works</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card card p-4">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-user-plus fa-3x text-primary mb-3"></i>
+                        <h5>Create Account</h5>
+                        <p>Sign up as a student or staff member to get started</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card card p-4">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-utensils fa-3x text-success mb-3"></i>
+                        <h5>Browse & Order</h5>
+                        <p>Explore our menu and add items to your cart</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card card p-4">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-truck fa-3x text-warning mb-3"></i>
+                        <h5>Get Delivery</h5>
+                        <p>Receive your food and pay via Cash on Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4">
+        <div class="container text-center">
+            <p>&copy; 2024 College Canteen. All rights reserved.</p>
+            <p>Order your favorite food online - Fast, Fresh, and Delicious!</p>
+            <div class="mt-3">
+                <a href="#login-section" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-user-graduate me-1"></i>Student Portal
+                </a>
+                <a href="#login-section" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-user-tie me-1"></i>Staff Portal
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .step-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: -50px auto 20px auto;
+            position: relative;
+            z-index: 1;
+        }
+        .test-account {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    </style>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation to cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all feature cards
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
